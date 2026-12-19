@@ -5,6 +5,11 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠し、
 バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に従います。
 
+## [Unreleased]
+
+### Changed
+- タイトル画面から「マルチプレイ」を開くと、サーバー一覧をスキップしてダイレクト接続画面を直接開くように導線を変更。「戻る」でサーバー一覧に戻れる。
+
 ## [1.0.2] - 2026-10-03
 
 ### Fixed
