@@ -43,14 +43,25 @@ public abstract class JoinMultiplayerScreenMixin extends Screen {
             && (current == lastScreen || current instanceof SafetyScreen);
     }
 
-    // Deferred to the first tick so the screen is never switched in the middle of init().
-    @Inject(method = "tick", at = @At("HEAD"))
-    private void directConnectReset$onTick(CallbackInfo ci) {
+    // Queued for the start of the next game tick: never switches screens in the middle of
+    // init(), and runs before the server list is rendered or pinged even once.
+    @Inject(method = "init", at = @At("RETURN"))
+    private void directConnectReset$onInit(CallbackInfo ci) {
         if (!this.directConnectReset$openDirectJoin) {
             return;
         }
         this.directConnectReset$openDirectJoin = false;
 
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.schedule(() -> {
+            if (minecraft.gui.screen() == (Object) this) {
+                this.directConnectReset$pressDirectConnection();
+            }
+        });
+    }
+
+    @Unique
+    private void directConnectReset$pressDirectConnection() {
         for (GuiEventListener child : this.children()) {
             if (child instanceof Button button && directConnectReset$isDirectConnectionButton(button)) {
                 button.onPress(null);
