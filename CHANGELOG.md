@@ -5,7 +5,7 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠し、
 バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に従います。
 
-## [Unreleased]
+## [1.1.0] - 2026-12-21
 
 ### Changed
 - ゲーム起動直後にダイレクト接続画面を自動で開くように導線を変更（サーバー一覧もスキップ）。「戻る」でサーバー一覧、タイトル画面の順に戻れる。タイトル画面から手動で「マルチプレイ」を開いた場合もダイレクト接続画面へ直接遷移する。
